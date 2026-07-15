@@ -1,0 +1,43 @@
+{
+	"name": "CAPBookShop",
+	"version": "1.0.0",
+	"dependencies": {
+		"@cap-js/attachments": "^3.13.1",
+		"@cap-js/hana": "^2",
+		"@sap/cds": "^9",
+		"@sap/xssec": "^4"
+	},
+	"devDependencies": {
+		"@cap-js/sqlite": "^2.4",
+		"@sap/dev-cap-tools": "^1.31.0",
+		"cds-plugin-ui5": "^0.17.0"
+	},
+	"scripts": {
+		"start": "cds-serve",
+		"watch-capbookshop-listview-author": "cds watch --open capbookshoplistviewauthor/index.html?sap-ui-xx-viewCache=false --livereload false",
+		"watch-uibookshop": "cds watch --open uibookshop/index.html?sap-ui-xx-viewCache=false --livereload false",
+		"watch-booksauthor": "cds watch --open booksauthor/index.html?sap-ui-xx-viewCache=false --livereload false"
+	},
+	"private": true,
+	"cds": {
+		"requires": {
+			"[production]": {
+				"auth": "xsuaa"
+			},
+			"db": {
+				"kind": "sqlite",
+				"credentials": {
+					"url": "db.sqlite"
+				}
+			}
+		}
+	},
+	"workspaces": [
+		"app/*"
+	],
+	"sapux": [
+		"app/capbookshop-listview-author",
+		"app/uibookshop",
+		"app/booksauthor"
+	]
+}

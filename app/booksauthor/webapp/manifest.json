@@ -1,0 +1,211 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "booksauthor",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.28.0",
+      "toolsId": "f09f462a-031c-499f-9c20-5e2667fab968"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/service/CAPBookShopService/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.150.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {},
+        "sap.fe.core": {},
+        "sap.fe.macros": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "booksauthor.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsMidExpanded",
+          "defaultThreeColumnLayoutType": "ThreeColumnsMidExpanded"
+        },
+        "routerClass": "sap.f.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "AuthorList",
+          "target": [
+            "AuthorList"
+          ]
+        },
+        {
+          "pattern": "Author({key}):?query:",
+          "name": "AuthorObjectPage",
+          "target": [
+            "AuthorList",
+            "AuthorObjectPage"
+          ]
+        },
+        {
+          "name": "Author_to_booksObjectPage",
+          "pattern": "Author({key})/to_books({to_booksKey}):?query:",
+          "target": [
+            "AuthorList",
+            "AuthorObjectPage",
+            "Author_to_booksObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "AuthorList": {
+          "type": "Component",
+          "id": "AuthorList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Author",
+              "variantManagement": "Page",
+              "navigation": {
+                "Author": {
+                  "detail": {
+                    "route": "AuthorObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          },
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": ""
+        },
+        "AuthorObjectPage": {
+          "type": "Component",
+          "id": "AuthorObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Author",
+              "controlConfiguration": {
+                "to_books/@com.sap.vocabularies.UI.v1.LineItem#i18nBookList": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                },
+                "to_books/@com.sap.vocabularies.UI.v1.LineItem#ListofBooks": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              },
+              "navigation": {
+                "to_books": {
+                  "detail": {
+                    "route": "Author_to_booksObjectPage"
+                  }
+                }
+              }
+            }
+          },
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/Author({key})"
+        },
+        "Author_to_booksObjectPage": {
+          "type": "Component",
+          "id": "Author_to_booksObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/Author/to_books"
+            }
+          },
+          "controlAggregation": "endColumnPages",
+          "contextPattern": "/Author({key})/to_books({to_booksKey})"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer.view.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "appRootView"
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}

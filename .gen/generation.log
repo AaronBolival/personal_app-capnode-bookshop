@@ -1,0 +1,32 @@
+Starting CAP Project Generator...
+Using @sap/cds-dk [9.9.1] from /extbin/globals/bun/global/install/node_modules/@sap/cds-dk
+Using @sap/generator-cap-project [2.0.6] from [/extbin/globals/bun/global/install/node_modules/@sap/generator-cap-project]
+Using root path [/home/user/projects]
+
+Running in Lobby mode: {"projectName":"CAPBookShop","facets":["nodejs","hana","xsuaa"],"id":"us10.aws-jqji05df.capbookshop"}
+
+
+Creating project with hana, nodejs, xsuaa
+
+Adding facet: nodejs
+Adding facet: xsuaa
+Adding facet: hana
+
+Successfully initialized CAP project
+Continue with: code CAPBookShop 
+
+
+Installing dependencies...
+
+added 116 packages, and audited 117 packages in 3s
+
+37 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+Finished installing dependencies
+
+Done setting up project CAPBookShop
+Project is ready to use
+

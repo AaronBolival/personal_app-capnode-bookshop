@@ -1,0 +1,5 @@
+createdAt;createdBy;modifiedAt;modifiedBy;code;criticality;displayText
+2026-07-14T20:42:08+0800;Aaron;2026-07-14T20:42:08+0800;Aaron;A;3;Available
+2026-07-14T20:42:51+0800;Aaron;2026-07-14T20:42:51+0800;Aaron;L;2;Low Stock
+2026-07-14T20:43:35+0800;Aaron;2026-07-14T20:43:35+0800;Aaron;O;1;Out of Stock
+2026-07-14T20:43:56+0800;Aaron;2026-07-14T20:43:56+0800;Aaron;D;0;Discontinued
