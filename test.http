@@ -1,0 +1,25 @@
+@baseurl = http://localhost:4004/service/CAPBookShopService
+
+# GET {{baseurl}}/Author?$expand=to_books
+
+POST {{baseurl}}/Author
+Content-Type: application/json
+
+{
+  "authorEmail": "test@example.com",
+  "authorName": "Test Author",
+  "authorPhone": "9170000002",
+  "to_books": [
+    {
+      "volumeNumber": 1,
+      "bookTitle": "Mushoku Tensei: Jobless Reincarnation Vol. 1",
+      "bookDescription": "Mushoku Tensei Volume 1",
+      "bookImage": "https://images-na.ssl-images-amazon.com/images/P/1642751383.01._SCLZZZZZZZ_SX500_.jpg",
+      "bookPrice": 15.99,
+      "bookPublishedDate": "2019-05-21",
+      "bookStock": 72,
+      "bookGenre": "Adventure",
+      "bookPages": 320
+    }
+  ]
+}

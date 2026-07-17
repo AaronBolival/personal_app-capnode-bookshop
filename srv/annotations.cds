@@ -80,8 +80,7 @@ annotate CAPBookShopService.Book with {
     bookStock
         @Common.Label : '{i18n>BookStock}'
         @title: '{i18n>BookStock}'
-        @description: '{i18n>BookStock}'
-        @mandatory : true;
+        @description: '{i18n>BookStock}';
 
     bookPrice
         @Common.Label : '{i18n>BookPrice}'
@@ -111,6 +110,33 @@ annotate CAPBookShopService.Book with {
         @Common.Label : '{i18n>BookPages}'
         @title : '{i18n>BookPages}'
         @description : '{i18n>BookPages}';
+
+    //Association
+    authorId
+        @Common.Label : '{i18n>AuthorID}'
+        @readonly : true
+        @title: '{i18n>AuthorID}'
+        @description: '{i18n>AuthorID}';
+
+    authorName
+        @Common.Label : '{i18n>AuthorName}'
+        @title: '{i18n>AuthorName}'
+        @description: '{i18n>AuthorName}'        
+        @readonly : true;
+
+    authorEmail
+        @Common.Label : '{i18n>AuthorEmail}'
+        @title: '{i18n>AuthorEmail}'
+        @description: '{i18n>AuthorEmail}'
+        @readonly : true;    
+
+
+    authorPhone
+        @Common.Label : '{i18n>AuthorPhone}'
+        @title: '{i18n>AuthorPhone}'
+        @description: '{i18n>AuthorPhone}'
+        @readonly : true; 
+
 }
 
 annotate CAPBookShopService.Book with actions {

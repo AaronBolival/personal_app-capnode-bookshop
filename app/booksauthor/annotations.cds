@@ -177,20 +177,22 @@ annotate CAPBookShopService.Book with @(
         Data : [
             {
                 $Type : 'UI.DataField',
-                Value : author_authorId,
+                Value : authorId,
                 Label : '{i18n>AuthorId1}',
             },
             {
                 $Type : 'UI.DataField',
-                Value : author.authorName,
+                Value : authorName,
+                Label : '{i18n>AuthorName}',
             },
             {
                 $Type : 'UI.DataField',
-                Value : author.authorPhone,
+                Value : authorPhone,
+                Label : '{i18n>AuthorPhone}',
             },
             {
                 $Type : 'UI.DataField',
-                Value : author.authorEmail,
+                Value : authorEmail,
                 Label : '{i18n>AuthorEmail}',
             },
         ],

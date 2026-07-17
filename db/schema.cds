@@ -60,9 +60,8 @@ entity ZI_AJ_BOOKS : managed
         @mandatory;
     bookPublishedDate : Date not null
         @mandatory;
-    bookSold : Integer;
-    bookStock : Integer
-        @mandatory;
+    bookSold : Integer @default: 0;
+    bookStock : Integer @default: 0;
     bookGenre : String(250);
     bookPages : Integer;
     status : Association to one ZI_AJ_BOOkSTATUS;

@@ -25,9 +25,11 @@
 				"auth": "xsuaa"
 			},
 			"db": {
-				"kind": "sqlite",
-				"credentials": {
-					"url": "db.sqlite"
+				"[development]" : {
+					"kind": "sqlite",
+					"credentials": {
+						"url": "db.sqlite"
+					}
 				}
 			}
 		}
